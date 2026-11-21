@@ -1,0 +1,9 @@
+stages:
+  preparer:
+    cmd: python -m src.preparer
+    deps:
+      - data/raw/clients.csv
+      - src/preparer.py
+      - src/pipeline.py
+    outs:
+      - data/clean/clients_clean.csv
