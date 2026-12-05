@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  modele-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - run: pip install -r requirements.txt pytest httpx fastapi uvicorn
+      - run: mkdir -p data/raw
+      - run: python -m src.generate_data --n 7000
+      - run: python -m src.preparer
+      - run: python -m src.train
+      - run: python -c "from src.promote import *; print(promouvoir_meilleur()); exporter_champion()"
+      - run: python -m pytest -v
+      - run: docker build -t churn-api:ci .
+      - name: Tester l'image
+        run: |
+          docker run -d -p 8000:8000 --name churn churn-api:ci
+          for i in $(seq 1 15); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl --fail localhost:8000/health
+
+  dags-airflow:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - run: pip install -r requirements.txt
+      - run: python tests/check_dags.py

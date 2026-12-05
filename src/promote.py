@@ -16,6 +16,9 @@ def promouvoir_meilleur():
 
 def exporter_champion():
     mlflow.set_tracking_uri(URI)
+    client = MlflowClient(tracking_uri=URI)
+    mv = client.get_model_version_by_alias(MODEL_NAME, "champion")
     modele = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@champion")
     (BASE / "model").mkdir(exist_ok=True)
     joblib.dump(modele, BASE / "model/model.joblib")
+    (BASE / "model/version.txt").write_text(str(mv.version))

@@ -4,3 +4,4 @@ mlruns/
 mlflow.db
 airflow/
 data/published/
+model/
