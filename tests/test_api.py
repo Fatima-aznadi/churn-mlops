@@ -12,7 +12,7 @@ OK = {"anciennete_mois": 2, "charges_mensuelles": 80, "data_go_mois": 5,
       "forfait": "Prepaye", "region": "Oriental"}
 
 def test_health(client):
-    assert client.get("/health").status_code == 500
+    assert client.get("/health").status_code == 200
 
 def test_proba_dans_0_1(client):
     r = client.post("/predict", json=OK)
