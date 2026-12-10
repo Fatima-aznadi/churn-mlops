@@ -5,3 +5,5 @@ mlflow.db
 airflow/
 data/published/
 model/
+reports/
+data/lots/

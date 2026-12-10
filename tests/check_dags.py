@@ -11,5 +11,5 @@ if b.import_errors:
     for f, e in b.import_errors.items():
         print("ERREUR", f, e)
     sys.exit(1)
-if len(b.dags) < 2:
-    sys.exit(f"Il faut au moins 2 DAGs, trouvé {len(b.dags)}")
+if len(b.dags) < 3:
+    sys.exit(f"Il faut au moins 3 DAGs, trouvé {len(b.dags)}")

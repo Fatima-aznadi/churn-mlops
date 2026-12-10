@@ -210,3 +210,4 @@ mlflow==3.18.0
 mlflow-skinny==3.18.0
 mlflow-tracing==3.18.0
 scikit-learn==1.9.1
+evidently==0.7.23
